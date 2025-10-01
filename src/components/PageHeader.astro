@@ -1,0 +1,76 @@
+---
+// Props tanımı
+export interface Props {
+  title: string;
+  backgroundImage?: string;
+  breadcrumbs?: { label: string; href?: string }[];
+  extraContent?: any;
+}
+
+// Varsayılan değerler
+const {
+  title = "Sayfa Başlığı",
+  backgroundImage = "/default-bg.jpg",
+  breadcrumbs = [],
+  extraContent = null,
+} = Astro.props;
+---
+
+<section
+  class="relative md:py-44 py-32 bg-no-repeat bg-bottom bg-cover"
+  style={`background-image: url('${backgroundImage}')`}
+>
+  <!-- Karartma -->
+  <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-slate-900/70"></div>
+
+  <!-- İçerik -->
+  <div class="relative max-w-4xl mx-auto text-center z-10 px-4">
+    <h1 class="md:text-4xl text-3xl md:leading-normal leading-normal font-medium text-white mb-0">
+      {title}
+    </h1>
+
+    <!-- Breadcrumbs (isteğe bağlı) -->
+    {breadcrumbs.length > 0 && (
+      <ul class="tracking-[0.5px] mb-0 inline-block mt-5">
+        {breadcrumbs.map((item, index) => (
+          <li
+            class={`inline-block capitalize font-medium duration-500 ease-in-out ${
+              item.href ? "text-white/50 hover:text-white" : "text-white"
+            }`}
+          >
+            {item.href ? (
+              <>
+                <a href={item.href}>{item.label}</a>
+                <span class="inline-block text-base text-white/50 mx-0.5">&gt;</span>
+              </>
+            ) : (
+              item.label
+            )}
+          </li>
+        ))}
+      </ul>
+    )}
+
+    <!-- Ekstra içerik -->
+    {extraContent && (
+      <div class="mt-6 text-white/70 text-sm sm:text-base space-y-1">
+        {extraContent}
+      </div>
+    )}
+  </div>
+
+  <!-- Alt SVG ayırıcı -->
+  <div class="absolute bottom-0 left-0 right-0 overflow-hidden leading-[0] z-0 text-white">
+    <svg
+      class="w-full h-auto scale-[2.0] origin-top"
+      viewBox="0 0 2880 48"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M0 48H1437.5H2880V0H2160C1442.5 52 720 0 720 0H0V48Z"
+        fill="currentColor"
+      ></path>
+    </svg>
+  </div>
+</section>

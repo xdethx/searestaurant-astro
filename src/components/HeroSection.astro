@@ -1,0 +1,25 @@
+---
+import { urlFor } from '../lib/imgUrl.js';
+
+const { data } = Astro.props;
+
+const title = data?.title || 'Welcome to Our Restaurant';
+const subtitle = data?.subtitle || 'Enjoy the best food in town';
+const buttonText = data?.buttonText || 'Explore Menu';
+const bgImage = data?.backgroundImage ? urlFor(data.backgroundImage) : '/default-hero.jpg';
+---
+
+<section
+  class="relative w-full h-[500px] md:h-screen bg-cover bg-center flex items-center justify-center text-center"
+  style={`background-image: url('${bgImage}')`}
+>
+  <div class="absolute inset-0 bg-black/40"></div>
+
+  <div class="relative z-10 text-white">
+    <h1 class="text-3xl md:text-6xl font-bold mb-4">{title}</h1>
+    <p class="text-lg md:text-2xl mb-6">{subtitle}</p>
+    <button class="border-2 border-pink-500 text-pink-500 font-semibold px-6 py-3 rounded-2xl hover:bg-pink-500 hover:text-white transition-colors duration-300">
+      {buttonText}
+    </button>
+  </div>
+</section>

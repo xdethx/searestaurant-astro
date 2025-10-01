@@ -1,0 +1,46 @@
+---
+import { urlFor } from "../lib/imgUrl";
+const { data } = Astro.props;
+---
+
+<section class="relative bg-white py-16 md:py-24">
+  <div class="max-w-7xl mx-auto px-6 md:px-12">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+
+      <!-- Yazı Alanı -->
+      <div class="lg:col-span-4 md:col-span-12 lg:order-2 text-center">
+        <h4 class="text-3xl md:text-4xl font-semibold">
+          {data?.title || "About Us Başlığı"}
+        </h4>
+
+        <p class="text-gray-600 mt-6 leading-relaxed">
+          {data?.description || "Bu alan henüz doldurulmadı. Varsayılan açıklama metni burada gösterilecek."}
+        </p>
+
+        <div class="mt-6">
+          <button class="text-pink-500 font-semibold hover:text-pink-700 transition">
+            {data?.buttonText || "Read More →"}
+          </button>
+        </div>
+      </div>
+
+      <!-- Sol Görsel -->
+      <div class="lg:col-span-4 md:col-span-6 lg:order-1 flex justify-center">
+        <img
+          src={data?.image1 ? urlFor(data.image1) : "/placeholder1.jpg"}
+          alt="Story 1"
+          class="rounded-xl shadow-lg w-[350px] md:w-[450px] lg:w-[500px] object-cover"
+        />
+      </div>
+
+      <!-- Sağ Görsel -->
+      <div class="lg:col-span-4 md:col-span-6 lg:order-3 flex justify-center">
+        <img
+          src={data?.image2 ? urlFor(data.image2) : "/placeholder2.jpg"}
+          alt="Story 2"
+          class="rounded-xl shadow-lg w-[350px] md:w-[450px] lg:w-[500px] object-cover"
+        />
+      </div>
+    </div>
+  </div>
+</section>

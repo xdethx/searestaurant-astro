@@ -1,0 +1,82 @@
+---
+import { urlFor } from "../lib/imgUrl.js";
+
+const { data } = Astro.props;
+
+const title = data?.title ?? "Meet Our Chefs";
+const description = data?.description ?? "Our culinary experts that bring the taste to life.";
+const chefs = data?.chefs ?? [];
+---
+
+<section class="relative bg-white pt-4 pb-20">
+  <div class="container mx-auto relative px-4">
+    
+    <!-- Başlık -->
+    <div class="grid grid-cols-1 pb-8 text-center">
+      <h3 class="mb-6 md:text-3xl text-2xl md:leading-normal leading-normal font-semibold">
+        {title}
+      </h3>
+      <p class="text-slate-400 max-w-xl mx-auto">
+        {description}
+      </p>
+    </div>
+
+    <!-- Kartlar -->
+    <div class="grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1 mt-6 gap-6">
+     <!-- @ts-ignore -->
+      {chefs.map((chef, i) => (
+        <article class="group relative overflow-hidden rounded-md duration-500" >
+          <div class="relative w-full aspect-[500/633] rounded-md overflow-hidden">
+
+            <!-- Chef Görseli -->
+            <img
+              src={urlFor(chef.image)}
+              alt={chef.name ?? "Chef Image"}
+              class="absolute inset-0 w-full h-full object-cover rounded-md shadow-sm transition-transform duration-500 group-hover:scale-110"
+            />
+
+            <!-- Üst Gradient -->
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent pointer-events-none"></div>
+
+            <!-- Yazı ve Sosyal Medya -->
+            <div class="absolute start-0 end-0 text-center p-6 -bottom-[84px] group-hover:bottom-0 duration-500">
+              <span class="text-white text-lg font-medium block">{chef.name}</span>
+              <p class="text-white/70 mt-1">{chef.title}</p>
+
+              <ul class="flex items-center justify-center gap-2 mt-2">
+                {chef.socialLinks?.facebook && (
+                  <li>
+                    <a href={chef.socialLinks.facebook} class="size-8 flex items-center justify-center rounded-full bg-pink-600 text-white hover:bg-pink-500 transition" aria-label="Facebook">
+                      <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.5 9.9v-7H8v-3h2.5v-2.3c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.3c-1.3 0-1.7.8-1.7 1.6V12H18l-.5 3h-2.5v7A10 10 0 0 0 22 12z"/></svg>
+                    </a>
+                  </li>
+                )}
+                {chef.socialLinks?.instagram && (
+                  <li>
+                    <a href={chef.socialLinks.instagram} class="size-8 flex items-center justify-center rounded-full bg-pink-600 text-white hover:bg-pink-500 transition" aria-label="Instagram">
+                      <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm10 2c1.7 0 3 1.3 3 3v10c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3h10zm-5 3c-2.2 0-4 1.8-4 4s1.8 4 4 4a4 4 0 1 0 0-8zm6.5-.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg>
+                    </a>
+                  </li>
+                )}
+                {chef.socialLinks?.linkedin && (
+                  <li>
+                    <a href={chef.socialLinks.linkedin} class="size-8 flex items-center justify-center rounded-full bg-pink-600 text-white hover:bg-pink-500 transition" aria-label="LinkedIn">
+                      <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2h-3v-6.5c0-1.1 0-2.5-1.5-2.5S13 13 13 14.5V21H9V9h3v1.6c.4-.8 1.4-1.6 3-1.6 3.3 0 4 2.2 4 5V21h3V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h3V9H5V5h14z"/></svg>
+                    </a>
+                  </li>
+                )}
+                {chef.socialLinks?.twitter && (
+                  <li>
+                    <a href={chef.socialLinks.twitter} class="size-8 flex items-center justify-center rounded-full bg-pink-600 text-white hover:bg-pink-500 transition" aria-label="Twitter">
+                      <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M22.5 5.8c-.8.3-1.6.5-2.5.6a4.5 4.5 0 0 0 2-2.4c-.9.5-1.8.8-2.8 1a4.5 4.5 0 0 0-7.7 4.1c-3.7-.2-7-2-9.3-4.7-.4.7-.6 1.5-.6 2.3a4.5 4.5 0 0 0 2 3.7c-.7 0-1.4-.2-2-.6v.1a4.5 4.5 0 0 0 3.6 4.4c-.5.2-1 .2-1.5.2-.4 0-.7 0-1-.1a4.5 4.5 0 0 0 4.2 3.2A9 9 0 0 1 2 19.5a12.8 12.8 0 0 0 7 2c8.4 0 13-7 13-13v-.6c.9-.6 1.7-1.4 2.3-2.3z"/></svg>
+                    </a>
+                  </li>
+                )}
+              </ul>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

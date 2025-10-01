@@ -1,0 +1,48 @@
+---
+import Layout from "../layouts/Layout.astro";
+import AboutUs from "../components/AboutUs.astro";
+import {
+  fetchHeroSection,
+  fetchAboutUsSection,
+  fetchParallaxSection,
+  fetchServicesSection,
+  fetchOurChefsSection,
+} from "../lib/fetchers.js";
+
+import HeroSection from "../components/HeroSection.astro";
+import OurChefs from "../components/OurChefs.astro";
+import ParallaxSection from "../components/ParallaxSection.astro";
+import Services from "../components/Services.jsx";
+
+
+
+
+const heroData = await fetchHeroSection();
+const aboutData = await fetchAboutUsSection();
+const paralaxData = await fetchParallaxSection();
+const servicesData = await fetchServicesSection();
+const chefsData = await fetchOurChefsSection();
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Astro</title>
+	</head>
+	<body>
+		
+		<Layout>
+			<HeroSection data={heroData} />
+
+			
+			<AboutUs data={aboutData} />
+<OurChefs data={chefsData}/>
+ <ParallaxSection data={paralaxData}/>
+ <Services data={servicesData} client:only="react"/>
+
+		</Layout>
+	</body>
+</html>
